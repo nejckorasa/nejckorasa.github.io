@@ -23,7 +23,7 @@ Say an AI agent reads each new support ticket and decides what to do: refund, st
 ```
 ticket.created (evt_7)
   -> code:  load order #1042, build the prompt
-  -> model: ticket text + order + refund policy -> decision
+  -> model: ticket + order + refund policy -> decision
   -> code:  carry out the decision
 ```
 
