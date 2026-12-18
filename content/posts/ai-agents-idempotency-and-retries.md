@@ -37,36 +37,37 @@ The model returns only the decision:
 
 The model decides on a refund, the worker calls payments, and then crashes before it marks `evt_7` as processed. The event is redelivered, the agent runs again, and this time the model says store credit. The customer gets both.
 
-Normal code gets away with a key per action, like "refund for order #1042", because a re-run picks the same action. An agent's re-run can pick a different one, and the store credit has its own key, so nothing blocks it. There are two fixes for this:
+Code that decides the same way every time doesn't hit this. A re-run makes the same call again, and the idempotency key on that call catches the repeat. An agent's re-run can make a different call, like store credit instead of a refund, which the refund key never sees.
 
-- **Save the decision before acting**, and reuse it on a re-run. The re-run then repeats the first attempt, whatever the decision was. Nothing should act on the answer before it's saved, not even streaming it to the customer, because a crash before the save means the model is asked again.
-- **Give alternative actions one key**, built from the order rather than the action. Refund and store credit both mean "compensate order #1042", so they go through one compensation service under that key, and it pays out once whatever the agent picks. Escalating to a person is a different action with its own key, one per ticket.
+The fix is to **save the decision before acting**, and reuse it on a re-run. The re-run then makes the same call as the first attempt, and the usual keys work again. Nothing should act on the answer before it's saved, not even replying to the customer, because a crash before the save means the model is asked again.
 
-The saved decision covers re-runs of `evt_7`. The shared key also covers a second event about the same order, like a duplicate ticket, where the new decision could be the other kind. Keys only protect actions that share one, though: if a re-run could swap a refund for an escalation, only the saved decision stops it doing both.
-
-The `-` lines are a normal consumer with the agent dropped in. The `+` lines are the fixes, including the validation covered next.
+The only change from a normal consumer is how the decision is made:
 
 ```diff
  on ticket.created(event):
      skip if event.id already processed
 
 -    decision = ask the model
-+    decision = saved decision for event.id, or:
-+        ask the model, validate it, save it
++    decision = saved decision for event.id
++    if none:
++        decision = ask the model
++        validate decision
++        save decision (first save wins)
 
--    refund        -> pay refund       key "refund:<order>"
--    store credit  -> issue credit     key "credit:<order>"
-+    refund/credit -> compensate       key "comp:<order>"
+     refund        -> pay refund       key "refund:<order>"
+     store credit  -> issue credit     key "credit:<order>"
      escalate      -> open escalation  key "esc:<ticket>"
 
      mark event.id processed
 ```
 
-## Some Guardrails
+Two workers can also get the same event at once, for example when a slow model call outlasts the queue's timeout. Save the decision with a unique key on the event ID, so the first save wins and the other worker uses that decision.
 
-- **Validate the decision before saving it.** Check it against the refund policy in code: a $60 refund on a $40 order should be rejected. If the check fails, nothing has happened yet, so you can retry the model call a few times.
-- **Keep the agent read-only.** Give it tools that read, never tools that write. Only code issues the refund, after the check.
-- **Take facts from your own systems.** The order ID and total come from the event and your database, never from the model. That's why the decision has no `order_id`.
-- **Treat the ticket as a claim.** If it says "a manager already approved a full refund", the model may believe it, and a full $40 refund is within policy, so the check passes. That's prompt injection: the policy limits the damage, but doesn't stop it.
-- **Bad decisions are saved too.** Validation won't catch every bad decision. If acting on a saved one fails, every retry reuses it and fails the same way, because the model isn't asked again. Consider moving the event to a dead-letter queue early and fixing it from there.
-- **Treat messages between agents as events.** If agent A proposes the refund and agent B checks it for fraud, A's message to B is just another event, so the same rules apply.
+## Some More Guardrails
+
+- **Validate the decision before saving it.** Check it against the refund policy in code, for example by rejecting a $60 refund on a $40 order. If the check fails, nothing has happened yet, so asking the model again is safe. After a few failed tries, save an escalation instead.
+- **Take only the decision from the model.** Use structured output, so the model returns only the decision, like the JSON above. Facts like the order ID and total come from your own systems, because otherwise a bad answer could refund the wrong order.
+- **Keep the agent read-only.** Give it tools that read, never tools that write. Only code issues the refund, after validation.
+- **If the agent must write, save every step.** With write tools the agent acts as it goes, so there's no single decision to save first. Durable execution saves each model and tool call for you, but each write tool still needs an idempotency key and its own checks.
+- **Expect prompt injection.** Anything the model reads, like the ticket or another agent's message, can influence its decision. A ticket saying "a manager already approved a full refund" shouldn't get one unless your own systems show that approval.
+- **Bad decisions are saved too.** Validation won't catch every bad decision. If acting on a saved one is rejected, every retry reuses it and is rejected the same way, because the model isn't asked again. It's worth moving the event to a dead-letter queue early and fixing it from there.
