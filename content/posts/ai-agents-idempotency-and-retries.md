@@ -52,7 +52,7 @@ The only change from a normal consumer is how the decision is made:
 +    if none:
 +        decision = ask the model
 +        validate decision
-+        save decision (first save wins)
++        save decision, or use the saved one
 
      refund        -> pay refund       key "refund:<order>"
      store credit  -> issue credit     key "credit:<order>"
@@ -61,7 +61,7 @@ The only change from a normal consumer is how the decision is made:
      mark event.id processed
 ```
 
-Two workers can also get the same event at once, for example when a slow model call outlasts the queue's timeout. Save the decision with a unique key on the event ID, so the first save wins and the other worker uses that decision.
+If a model call is slow, the event might be picked up by another worker while the first is still running. Only the first decision saved counts, and the other worker uses it.
 
 ## Some More Guardrails
 
