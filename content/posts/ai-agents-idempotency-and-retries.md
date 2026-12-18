@@ -65,7 +65,7 @@ Two workers can also get the same event at once, for example when a slow model c
 
 ## Some More Guardrails
 
-- **Validate the decision before saving it.** Check it against the refund policy in code, for example by rejecting a $60 refund on a $40 order. If the check fails, nothing has happened yet, so asking the model again is safe. After a few failed tries, save an escalation instead.
+- **Validate the decision before saving it.** Check it against the refund policy in code, for example by rejecting a $60 refund on a $40 order. If the check fails, nothing has happened yet, so asking the model again is safe. After a few failed retries, save an escalation instead.
 - **Take only the decision from the model.** Use structured output, so the model returns only the decision, like the JSON above. Facts like the order ID and total come from your own systems, because otherwise a bad answer could refund the wrong order.
 - **Keep the agent read-only.** Give it tools that read, never tools that write. Only code issues the refund, after validation.
 - **If the agent must write, save every step.** With write tools the agent acts as it goes, so there's no single decision to save first. Durable execution saves each model and tool call for you, but each write tool still needs an idempotency key and its own validation.
