@@ -47,26 +47,19 @@ The saved decision covers re-runs of `evt_7`. The shared key also covers a secon
 The `-` lines are a normal consumer with the agent dropped in. The `+` lines are the fixes, including the validation covered next.
 
 ```diff
- def on_ticket_created(event):
-     if event.id in processed:
-         return
-     order, ticket = event.order_id, event.ticket_id
+ on ticket.created(event):
+     skip if event.id already processed
 
--    decision = agent.decide(event)
-+    decision = decisions.get_or_save(
-+        event.id, lambda: validate(agent.decide(event)))
+-    decision = ask the model
++    decision = saved decision for event.id, or:
++        ask the model, validate it, save it
 
-     match decision.kind:
--        case "refund":
--            refund(order, decision, key=f"refund:{order}")
--        case "store_credit":
--            credit(order, decision, key=f"credit:{order}")
-+        case "refund" | "store_credit":
-+            compensate(order, decision, key=f"comp:{order}")
-         case "escalate":
-             escalate(ticket, key=f"esc:{ticket}")
+-    refund        -> pay refund       key "refund:<order>"
+-    store credit  -> issue credit     key "credit:<order>"
++    refund/credit -> compensate       key "comp:<order>"
+     escalate      -> open escalation  key "esc:<ticket>"
 
-     processed.add(event.id)
+     mark event.id processed
 ```
 
 ## Some Guardrails
