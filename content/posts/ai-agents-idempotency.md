@@ -50,20 +50,21 @@ The `-` lines are a normal consumer with the agent dropped in. The `+` lines are
  def on_ticket_created(event):
      if event.id in processed:
          return
-     order_id, ticket_id = event.order_id, event.ticket_id
+     order, ticket = event.order_id, event.ticket_id
 
 -    decision = agent.decide(event)
-+    decision = decisions.get_or_save(event.id, lambda: validate(agent.decide(event)))
++    decision = decisions.get_or_save(
++        event.id, lambda: validate(agent.decide(event)))
 
      match decision.kind:
 -        case "refund":
--            payments.refund(order_id, decision, key=f"refund:{order_id}")
+-            refund(order, decision, key=f"refund:{order}")
 -        case "store_credit":
--            credits.issue(order_id, decision, key=f"credit:{order_id}")
+-            credit(order, decision, key=f"credit:{order}")
 +        case "refund" | "store_credit":
-+            compensations.issue(order_id, decision, key=f"compensation:{order_id}")
++            compensate(order, decision, key=f"comp:{order}")
          case "escalate":
-             escalations.open(ticket_id, key=f"escalation:{ticket_id}")
+             escalate(ticket, key=f"esc:{ticket}")
 
      processed.add(event.id)
 ```
