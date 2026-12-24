@@ -30,6 +30,7 @@ article:
   zen_mode_title:
     enable: "Aktiver zen mode"
     disable: "Deaktiver zen mode"
+  opens_new_tab: "åbner i en ny fane"
 
 a11y:
   title: "Tilgængelighedsindstillinger"
@@ -67,6 +68,8 @@ search:
   open_button_title: "Søg (/)"
   close_button_title: "Luk (Esc)"
   input_placeholder: "Søg"
+  no_results: "Ingen resultater"
+  results_count: "Resultater: %d"
 
 sharing:
   email: "Send via email"
@@ -93,3 +96,6 @@ cookie_notice:
   privacy_policy: "privatlivspolitik"
   button: "Forstået"
   image_alt: "Cookie-ikon"
+
+kofi:
+  support_me: "Støt mig"

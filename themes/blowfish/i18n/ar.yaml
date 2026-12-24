@@ -27,6 +27,7 @@ article:
   related_articles: "مقالات ذات صلة"
   reply_by_email: "الرد عبر البريد الإلكتروني"
   reply_to: "رد على {{ .Title }}"
+  opens_new_tab: "يفتح في لسان جديد"
 
 a11y:
   title: "إعدادات إمكانية الوصول"
@@ -64,6 +65,8 @@ search:
   open_button_title: "البحث (/)"
   close_button_title: "إقفل (Esc)"
   input_placeholder: "إبحث"
+  no_results: "لا توجد نتائج"
+  results_count: "النتائج: %d"
 
 sharing:
   email: "إرسال عبر البريد الإلكترونى"
@@ -86,3 +89,6 @@ cookie_notice:
   privacy_policy: "سياسة الخصوصية الخاصة بنا"
   button: "فهمت"
   image_alt: "أيقونة ملف تعريف الارتباط"
+
+kofi:
+  support_me: "ادعمني"

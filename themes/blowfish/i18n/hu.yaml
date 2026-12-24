@@ -21,6 +21,7 @@ article:
   related_articles: "Related"
   reply_by_email: "Válasz emailben"
   reply_to: "Válasz erre: {{ .Title }}"
+  opens_new_tab: "új lapon nyílik meg"
 
 a11y:
   title: "Akadálymentességi beállítások"
@@ -58,6 +59,8 @@ search:
   open_button_title: "Keresés (/)"
   close_button_title: "Bezárás (Esc)"
   input_placeholder: "Keresés"
+  no_results: "Nincs találat"
+  results_count: "Találatok: %d"
 
 sharing:
   email: "Küldés emailben"
@@ -80,3 +83,6 @@ cookie_notice:
   privacy_policy: "adatvédelmi tájékoztatónkat"
   button: "Rendben"
   image_alt: "Süti ikon"
+
+kofi:
+  support_me: "Támogass engem"

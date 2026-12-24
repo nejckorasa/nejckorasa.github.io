@@ -24,6 +24,7 @@ article:
   zen_mode_title:
     enable: "Activer le mode zen"
     disable: "Désactiver le mode zen"
+  opens_new_tab: "s'ouvre dans un nouvel onglet"
 
 a11y:
   title: "Paramètres d'accessibilité"
@@ -61,6 +62,8 @@ search:
   open_button_title: "Rechercher (/)"
   close_button_title: "Fermer (Esc)"
   input_placeholder: "Rechercher"
+  no_results: "Aucun résultat"
+  results_count: "Résultats : %d"
 
 sharing:
   email: "Envoyer par email"
@@ -83,3 +86,6 @@ cookie_notice:
   privacy_policy: "politique de confidentialité"
   button: "Compris"
   image_alt: "Icône de cookie"
+
+kofi:
+  support_me: "Soutenez-moi"

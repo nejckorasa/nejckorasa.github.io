@@ -20,6 +20,7 @@ article:
   related_articles: "Related"
   reply_by_email: "E-posta ile yanıtla"
   reply_to: "Yanıt: {{ .Title }}"
+  opens_new_tab: "yeni sekmede açılır"
 
 a11y:
   title: "Erişilebilirlik ayarları"
@@ -53,6 +54,8 @@ search:
   open_button_title: "Ara (/)"
   close_button_title: "Kapat (Esc)"
   input_placeholder: "Ara"
+  no_results: "Sonuç bulunamadı"
+  results_count: "Sonuç sayısı: %d"
 
 sharing:
   email: "Email ile gönder"
@@ -76,3 +79,6 @@ cookie_notice:
   privacy_policy: "Gizlilik Politikamız"
   button: "Anladım"
   image_alt: "Çerez simgesi"
+
+kofi:
+  support_me: "Beni destekle"

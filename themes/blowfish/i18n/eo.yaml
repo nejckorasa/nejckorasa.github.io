@@ -30,6 +30,7 @@ article:
   zen_mode_title:
     enable: "Ŝalti zen-reĝimon"
     disable: "Malŝalti zen-reĝimon"
+  opens_new_tab: "malfermiĝas en nova langeto"
 
 a11y:
   title: "Alirebleco-agordoj"
@@ -67,6 +68,8 @@ search:
   open_button_title: "Serĉi (/)"
   close_button_title: "Fermi (Esc)"
   input_placeholder: "Serĉo"
+  no_results: "Neniuj rezultoj"
+  results_count: "Rezultoj: %d"
 
 sharing:
   email: "Sendi per retpoŝto"
@@ -90,3 +93,6 @@ cookie_notice:
   privacy_policy: "privatecan politikon"
   button: "Komprenite"
   image_alt: "Kuketa simbolo"
+
+kofi:
+  support_me: "Subtenu min"

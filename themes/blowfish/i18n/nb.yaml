@@ -29,6 +29,7 @@ article:
   zen_mode_title:
     enable: "Skru på zen modus"
     disable: "Skru av zen modus"
+  opens_new_tab: "åpnes i en ny fane"
 
 a11y:
   title: "Innstillinger for tilgjengelighet"
@@ -66,6 +67,8 @@ search:
   open_button_title: "Søk (/)"
   close_button_title: "Steng (Esc)"
   input_placeholder: "Søk"
+  no_results: "Ingen resultater"
+  results_count: "Resultater: %d"
 
 sharing:
   email: "Send via e-post"
@@ -102,3 +105,6 @@ admonition:
   tip: "Tips"
   todo: "Gjøremål"
   warning: "Advarsel"
+
+kofi:
+  support_me: "Støtt meg"

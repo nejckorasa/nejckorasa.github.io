@@ -27,6 +27,7 @@ article:
   related_articles: "Подобни"
   reply_by_email: "Отговори по имейл"
   reply_to: "Отговор на {{ .Title }}"
+  opens_new_tab: "отваря се в нов раздел"
 
 a11y:
   title: "Настройки за достъпност"
@@ -64,6 +65,8 @@ search:
   open_button_title: "Търси (/)"
   close_button_title: "Затвори (Esc)"
   input_placeholder: "Търси"
+  no_results: "Няма резултати"
+  results_count: "Резултати: %d"
 
 sharing:
   email: "Изпрати чрез имейл"
@@ -86,3 +89,6 @@ cookie_notice:
   privacy_policy: "политика за поверителност"
   button: "Разбрах"
   image_alt: "Икона на бисквитка"
+
+kofi:
+  support_me: "Подкрепете ме"

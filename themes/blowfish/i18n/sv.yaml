@@ -21,6 +21,7 @@ article:
   related_articles: "Relaterade"
   reply_by_email: "Svara via email"
   reply_to: "Svar på {{ .Title }}"
+  opens_new_tab: "öppnas i en ny flik"
 
 a11y:
   title: "Tillgänglighetsinställningar"
@@ -58,6 +59,8 @@ search:
   open_button_title: "Sök (/)"
   close_button_title: "Stäng (Esc)"
   input_placeholder: "Sök"
+  no_results: "Inga resultat"
+  results_count: "Resultat: %d"
 
 sharing:
   email: "Skicka med e-post"
@@ -80,3 +83,6 @@ cookie_notice:
   privacy_policy: "integritetspolicy"
   button: "Förstått"
   image_alt: "Cookie-ikon"
+
+kofi:
+  support_me: "Stöd mig"
