@@ -20,7 +20,16 @@ googleAnalytics = "G-R86690PBWG"
   category = "categories"
 
 [outputs]
-  home = ["HTML", "RSS", "JSON"]
+  home = ["HTML", "RSS", "JSON", "LLMS"]
+
+# /llms.txt: plain-text index of posts for AI assistants and crawlers
+# (https://llmstxt.org). Rendered by Blowfish's _default/llms.txt; head.html
+# adds a <link rel="describedby"> to it.
+[outputFormats.LLMS]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true
 
 [markup]
   [markup.highlight]

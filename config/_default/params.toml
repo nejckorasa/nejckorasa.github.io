@@ -17,6 +17,13 @@ socialCardTitle = "Insights and notes on distributed systems"
 
 smartTOC = true
 
+# Page <title> is just the post title, without " · Nejc Korasa", so full titles
+# fit in search results (Google shows the site name separately). The home page
+# keeps the site title. A post can set `seoTitle` in front matter to use a
+# different <title> than the on-page heading.
+[seo]
+  disableTitleSuffix = true
+
 [verification]
   google = "G-R86690PBWG"
 
