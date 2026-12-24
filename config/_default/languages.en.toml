@@ -8,7 +8,7 @@ title = "Nejc Korasa"
   isoCode = "en"
   rtl = false
   dateFormat = "January 2, 2006"
-  description = "Insights and notes on distributed systems, from building ledger, payments and lending platforms."
+  description = "Notes on building distributed systems with Kafka and Temporal, from work on ledger, payments and lending platforms at banks and fintechs."
 
 [params.author]
   name = "Nejc Korasa"
