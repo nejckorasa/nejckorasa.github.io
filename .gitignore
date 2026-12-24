@@ -3,3 +3,4 @@
 .DS_Store
 /public/
 /.preview/
+/resources/_gen/

@@ -1,0 +1,71 @@
+{{- /*
+  Renders a 1200x630 share card: a title over the site's gradient, with the
+  author name and domain along the bottom. Takes the title string and returns
+  an image resource. Hugo caches the processed image per title.
+
+  Line breaks are chosen here rather than by Hugo's own wrapping, so lines
+  stay inside the margins and come out roughly even (no one-word last line).
+  Widths come from data/inter_semibold_widths.json (Inter SemiBold advance
+  widths, 1/1000 em).
+*/ -}}
+{{- $base := resources.Get "img/social-base.png" -}}
+{{- $semibold := resources.Get "fonts/Inter-SemiBold.ttf" -}}
+{{- $regular := resources.Get "fonts/Inter-Regular.ttf" -}}
+{{- $author := site.Params.author.name | default site.Title -}}
+{{- $domain := "nejckorasa.github.io" -}}
+{{- $maxWidth := 1040.0 -}}
+
+{{- /* Measure each word of the title. */ -}}
+{{- $charWidths := hugo.Data.inter_semibold_widths.widths -}}
+{{- $space := index $charWidths " " -}}
+{{- $words := slice -}}
+{{- $wordWidths := slice -}}
+{{- range split . " " -}}
+  {{- if . -}}
+    {{- $w := 0 -}}
+    {{- range split . "" }}{{ $w = add $w (index $charWidths . | default 600) }}{{ end -}}
+    {{- $words = $words | append . -}}
+    {{- $wordWidths = $wordWidths | append $w -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* First [size, max lines] that fits: two lines are preferred over a bigger three-line title. */ -}}
+{{- $size := 0 -}}
+{{- $lineCount := 0 -}}
+{{- range slice (slice 84 2) (slice 72 2) (slice 64 2) (slice 64 3) (slice 56 3) -}}
+  {{- if not $size -}}
+    {{- $limit := div (mul $maxWidth 1000) (index . 0) -}}
+    {{- $n := len (partial "social-card-wrap.html" (dict "words" $words "widths" $wordWidths "space" $space "limit" $limit)) -}}
+    {{- if le $n (index . 1) }}{{ $size = index . 0 }}{{ $lineCount = $n }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $size -}}
+  {{- $size = 56 -}}
+  {{- $lineCount = len (partial "social-card-wrap.html" (dict "words" $words "widths" $wordWidths "space" $space "limit" (div (mul $maxWidth 1000) 56))) -}}
+{{- end -}}
+
+{{- /* Even out the lines: find the narrowest width that still needs only $lineCount lines. */ -}}
+{{- $lo := 0.0 -}}
+{{- $hi := div (mul $maxWidth 1000) $size -}}
+{{- range seq 12 -}}
+  {{- $mid := div (add $lo $hi) 2 -}}
+  {{- if le (len (partial "social-card-wrap.html" (dict "words" $words "widths" $wordWidths "space" $space "limit" $mid))) $lineCount -}}
+    {{- $hi = $mid -}}
+  {{- else -}}
+    {{- $lo = $mid -}}
+  {{- end -}}
+{{- end -}}
+{{- $lines := partial "social-card-wrap.html" (dict "words" $words "widths" $wordWidths "space" $space "limit" $hi) -}}
+
+{{- $filters := slice
+  (images.Text (delimit $lines "\n") (dict
+    "font" $semibold "color" "#ffffff" "size" $size
+    "linespacing" (int (math.Round (mul $size 0.16)))
+    "x" 80 "y" 280 "aligny" "center"))
+  (images.Text $author (dict
+    "font" $semibold "color" "#ffffff" "size" 30 "x" 80 "y" 560 "aligny" "bottom"))
+  (images.Text $domain (dict
+    "font" $regular "color" "#c4b5fd" "size" 30 "x" 1120 "y" 560 "alignx" "right" "aligny" "bottom"))
+-}}
+{{- $card := $base | images.Filter $filters -}}
+{{- return $card -}}
