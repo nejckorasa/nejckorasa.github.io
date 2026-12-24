@@ -1,4 +1,9 @@
 [[main]]
+  name = "About"
+  pageRef = "about"
+  weight = 5
+
+[[main]]
   name = "Archive"
   pageRef = "posts"
   weight = 10
