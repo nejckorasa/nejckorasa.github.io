@@ -12,7 +12,7 @@ title = "Nejc Korasa"
 
 [params.author]
   name = "Nejc Korasa"
-  bio = "Software engineer building distributed systems, mostly ledger, payments and lending platforms."
+  bio = "Software engineer - distributed systems and payments"
   links = [
     { linkedin = "https://www.linkedin.com/in/nejckorasa" },
     { github = "https://github.com/nejckorasa" },
