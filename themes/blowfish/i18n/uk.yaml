@@ -34,6 +34,7 @@ article:
   zen_mode_title:
     enable: "Enable zen mode"
     disable: "Disable zen mode"
+  opens_new_tab: "відкриється в новій вкладці"
 
 a11y:
   title: "Налаштування доступності"
@@ -71,6 +72,8 @@ search:
   open_button_title: "Шукати (/)"
   close_button_title: "Закрити (Esc)"
   input_placeholder: "Введіть запит тут"
+  no_results: "Нічого не знайдено"
+  results_count: "Результатів: %d"
 
 sharing:
   email: "Надіслати електронною поштою"
@@ -93,3 +96,6 @@ cookie_notice:
   privacy_policy: "політикою конфіденційності"
   button: "Зрозуміло"
   image_alt: "Значок cookie"
+
+kofi:
+  support_me: "Підтримайте мене"

@@ -30,6 +30,7 @@ article:
   zen_mode_title:
     enable: "Bật zen mode"
     disable: "Tắt zen mode"
+  opens_new_tab: "mở trong tab mới"
 
 a11y:
   title: "Cài đặt khả năng truy cập"
@@ -67,6 +68,8 @@ search:
   open_button_title: "Tìm kiếm (/)"
   close_button_title: "Đóng (Esc)"
   input_placeholder: "Tìm kiếm"
+  no_results: "Không có kết quả"
+  results_count: "Kết quả: %d"
 
 sharing:
   email: "Gửi qua email"
@@ -89,3 +92,6 @@ cookie_notice:
   privacy_policy: "chính sách quyền riêng tư của chúng tôi"
   button: "Đã hiểu"
   image_alt: "Biểu tượng cookie"
+
+kofi:
+  support_me: "Ủng hộ tôi"

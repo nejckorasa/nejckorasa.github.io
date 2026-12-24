@@ -27,6 +27,7 @@ article:
   related_articles: "Related"
   reply_by_email: "Odpovědět e-mailem"
   reply_to: "Odpověď na {{ .Title }}"
+  opens_new_tab: "otevře se v nové kartě"
 
 a11y:
   title: "Nastavení přístupnosti"
@@ -64,6 +65,8 @@ search:
   open_button_title: "Vyhledat (/)"
   close_button_title: "Zavřít (Esc)"
   input_placeholder: "Hledat"
+  no_results: "Žádné výsledky"
+  results_count: "Počet výsledků: %d"
 
 sharing:
   email: "Poslat emailem"
@@ -86,3 +89,6 @@ cookie_notice:
   privacy_policy: "zásady ochrany osobních údajů"
   button: "Rozumím"
   image_alt: "Ikona cookie"
+
+kofi:
+  support_me: "Podpořte mě"

@@ -27,6 +27,7 @@ article:
   related_articles: "Terkait"
   reply_by_email: "Balas melalui email"
   reply_to: "Balasan untuk {{ .Title }}"
+  opens_new_tab: "terbuka di tab baru"
 
 a11y:
   title: "Pengaturan aksesibilitas"
@@ -64,6 +65,8 @@ search:
   open_button_title: "Cari (/)"
   close_button_title: "Tutup (Esc)"
   input_placeholder: "Pencarian"
+  no_results: "Tidak ada hasil"
+  results_count: "Hasil: %d"
 
 sharing:
   email: "Kirim lewat surel"
@@ -86,3 +89,6 @@ cookie_notice:
   privacy_policy: "kebijakan privasi kami"
   button: "Mengerti"
   image_alt: "Ikon cookie"
+
+kofi:
+  support_me: "Dukung saya"

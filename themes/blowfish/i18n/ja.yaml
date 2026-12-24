@@ -30,6 +30,7 @@ article:
   zen_mode_title:
     enable: "Zenモードを有効にする"
     disable: "Zenモードを無効にする"
+  opens_new_tab: "新しいタブで開きます"
 
 a11y:
   title: "アクセシビリティ設定"
@@ -67,6 +68,8 @@ search:
   open_button_title: "検索 (/)"
   close_button_title: "閉じる (Esc)"
   input_placeholder: "検索"
+  no_results: "結果が見つかりません"
+  results_count: "結果: %d 件"
 
 sharing:
   email: " Eメールを送る"
@@ -109,3 +112,6 @@ cookie_notice:
   privacy_policy: "プライバシーポリシー"
   button: "了解しました"
   image_alt: "Cookie アイコン"
+
+kofi:
+  support_me: "支援する"

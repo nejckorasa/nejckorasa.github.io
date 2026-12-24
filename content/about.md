@@ -4,6 +4,7 @@ description: "Software engineer with 12+ years building distributed systems, mos
 layout: "simple"
 sharingLinks: false
 showBreadcrumbs: false
+showComments: false
 ---
 
 I'm Nejc, a software engineer. I've spent 12+ years building distributed systems, first in healthcare and then on ledger, payments and lending platforms at banks and fintechs. I've taken a ledger and payments core from first design to production three times.

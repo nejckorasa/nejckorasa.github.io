@@ -22,9 +22,9 @@
         rel="noopener noreferrer"
         class="group relative flex w-24 flex-col items-center"
         title="{{ .username }}"
-        aria-label="Sponsor: {{ .username }}">
+        aria-label="Sponsor: {{ .username }}{{ partial "new-tab-note.html" true }}">
         <img
-          class="nozoom h-16 w-16 rounded-full ring-2 ring-primary-500 transition-transform group-hover:scale-110"
+          class="nozoom h-16 w-16 rounded-full ring-2 ring-primary-500 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
           src="{{ .avatar_url }}"
           alt="{{ .username }}"
           width="64"
@@ -46,6 +46,7 @@
       href="https://github.com/sponsors/nunocoracao"
       target="_blank"
       rel="noopener noreferrer"
+      data-new-tab-note="{{ i18n "article.opens_new_tab" }}"
       class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-600 text-white hover:bg-primary-500 transition-colors">
       <span>{{ partial "icon.html" "heart" }}</span>
       <span>{{ i18n "sponsors.cta" | default "Become a Sponsor" }}</span>

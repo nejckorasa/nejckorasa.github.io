@@ -24,6 +24,7 @@ article:
   related_articles: "Relacionados"
   reply_by_email: "Responder por email"
   reply_to: "Resposta a {{ .Title }}"
+  opens_new_tab: "abre em uma nova aba"
 
 a11y:
   title: "Configurações de acessibilidade"
@@ -61,6 +62,8 @@ search:
   open_button_title: "Pesquisar (/)"
   close_button_title: "Fechar (Esc)"
   input_placeholder: "Pesquisar"
+  no_results: "Nenhum resultado"
+  results_count: "Resultados: %d"
 
 sharing:
   email: "Enviar por email"
@@ -83,3 +86,6 @@ cookie_notice:
   privacy_policy: "política de privacidade"
   button: "Entendi"
   image_alt: "Ícone de cookie"
+
+kofi:
+  support_me: "Me apoie"

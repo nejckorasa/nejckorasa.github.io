@@ -21,6 +21,7 @@ article:
   related_articles: "Related"
   reply_by_email: "Răspunde prin email"
   reply_to: "Răspuns la {{ .Title }}"
+  opens_new_tab: "se deschide într-o filă nouă"
 
 a11y:
   title: "Setări de accesibilitate"
@@ -58,6 +59,8 @@ search:
   open_button_title: "Caută (/)"
   close_button_title: "Închide (Esc)"
   input_placeholder: "Caută"
+  no_results: "Niciun rezultat"
+  results_count: "Rezultate: %d"
 
 sharing:
   email: "Trimite pe email"
@@ -80,3 +83,6 @@ cookie_notice:
   privacy_policy: "politica noastră de confidențialitate"
   button: "Am înțeles"
   image_alt: "Pictogramă cookie"
+
+kofi:
+  support_me: "Susține-mă"

@@ -30,6 +30,7 @@ article:
   zen_mode_title:
     enable: "فعال کردن حالت تمام متن"
     disable: "غیر فعال کردن حالت تمام متن"
+  opens_new_tab: "در زبانهٔ جدید باز می‌شود"
 
 a11y:
   title: "تنظیمات دسترسی"
@@ -67,6 +68,8 @@ search:
   open_button_title: "جستجو (/)"
   close_button_title: "بستن (Esc)"
   input_placeholder: "جستجو"
+  no_results: "نتیجه‌ای یافت نشد"
+  results_count: "نتایج: %d"
 
 sharing:
   email: "ارسال از طریق ایمیل"
@@ -92,3 +95,6 @@ cookie_notice:
   privacy_policy: "سیاست حفظ حریم خصوصی ما"
   button: "متوجه شدم"
   image_alt: "نماد کوکی"
+
+kofi:
+  support_me: "از من حمایت کنید"

@@ -30,6 +30,7 @@ article:
   zen_mode_title:
     enable: "Habilita el mode zen"
     disable: "Inhabilita el mode zen"
+  opens_new_tab: "s'obre en una pestanya nova"
 
 a11y:
   title: "Paràmetres d'accessibilitat"
@@ -67,6 +68,8 @@ search:
   open_button_title: "Cerca (/)"
   close_button_title: "Tanca (Esc)"
   input_placeholder: "Cerca"
+  no_results: "Cap resultat"
+  results_count: "Resultats: %d"
 
 sharing:
   email: "Envia per correu electrònic"
@@ -93,3 +96,6 @@ cookie_notice:
   privacy_policy: "política de privacitat"
   button: "Entès"
   image_alt: "Icona de galeta"
+
+kofi:
+  support_me: "Dóna'm suport"

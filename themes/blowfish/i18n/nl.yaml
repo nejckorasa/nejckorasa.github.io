@@ -4,7 +4,7 @@ global:
 article:
   anchor_label: "Anker"
   date: "{{ .Date }}"
-  date_updated: "Bijgewerk: {{ .Date }}"
+  date_updated: "Bijgewerkt: {{ .Date }}"
   draft: "Concept"
   edit_title: "Inhoud bewerken"
   reading_time:
@@ -30,6 +30,7 @@ article:
   zen_mode_title:
     enable: "Zen-modus inschakelen"
     disable: "Zen-modus uitschakelen"
+  opens_new_tab: "opent in een nieuw tabblad"
 
 a11y:
   title: "Toegankelijkheidsinstellingen"
@@ -63,6 +64,8 @@ search:
   open_button_title: "Zoeken (/)"
   close_button_title: "Sluiten (Esc)"
   input_placeholder: "Zoeken"
+  no_results: "Geen resultaten"
+  results_count: "Resultaten: %d"
 
 sharing:
   email: "Delen via email"
@@ -88,3 +91,6 @@ cookie_notice:
   privacy_policy: "privacybeleid"
   button: "Begrepen"
   image_alt: "Cookie-pictogram"
+
+kofi:
+  support_me: "Steun mij"
