@@ -1,0 +1,7 @@
+/*
+  Simple-layout pages (About) otherwise run text the full page width.
+  Cap them at the same reading width as posts (max-w-prose).
+*/
+section.prose.max-w-full.mt-6 {
+  max-width: 65ch;
+}
