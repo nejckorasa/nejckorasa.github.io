@@ -1,5 +1,6 @@
 ---
 title: "About"
+seoTitle: "About · Nejc Korasa"
 description: "Software engineer with 12+ years building distributed systems, mostly ledger, payments and lending platforms at banks and fintechs."
 layout: "simple"
 sharingLinks: false
