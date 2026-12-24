@@ -1,0 +1,35 @@
+{{- /*
+  Overrides Hugo's embedded _funcs/get-page-images, the lookup behind og:image,
+  twitter:image and twitter:card in the embedded opengraph/twitter_cards
+  templates. Order:
+    1. the page's `images` front matter, or a feature, cover or thumbnail
+       image in its page bundle (Hugo's default behaviour)
+    2. a generated card (partials/social-card.html): the post title for
+       posts, params.socialCardTitle for everything else (home, lists, tags)
+*/ -}}
+{{- $imgs := slice -}}
+
+{{- range .Params.images -}}
+  {{- if or (strings.HasPrefix . "http://") (strings.HasPrefix . "https://") -}}
+    {{- $imgs = $imgs | append (dict "Image" nil "RelPermalink" . "Permalink" .) -}}
+  {{- else -}}
+    {{- with or ($.Resources.Get .) (resources.Get .) -}}
+      {{- $imgs = $imgs | append (dict "Image" . "RelPermalink" .RelPermalink "Permalink" .Permalink) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if not $imgs -}}
+  {{- with (.Resources.ByType "image").GetMatch "{*feature*,*cover*,*thumbnail*}" -}}
+    {{- $imgs = slice (dict "Image" . "RelPermalink" .RelPermalink "Permalink" .Permalink) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if not $imgs -}}
+  {{- $title := site.Params.socialCardTitle | default site.Title -}}
+  {{- if and .IsPage (eq .Section "posts") }}{{ $title = .Title }}{{ end -}}
+  {{- $img := partial "social-card.html" $title -}}
+  {{- $imgs = slice (dict "Image" $img "RelPermalink" $img.RelPermalink "Permalink" $img.Permalink) -}}
+{{- end -}}
+
+{{- return $imgs -}}

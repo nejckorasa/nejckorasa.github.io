@@ -10,8 +10,10 @@ mainSections = ["posts"]
 disableImageOptimization = false
 
 # No card thumbnails — cards show title/date/tags only (title is text anyway).
-# Social-share image: a branded text tile, shown uncropped by LinkedIn/X/etc.
-defaultSocialImage = "img/cover-social.png"
+# Social-share images come from layouts/partials/_funcs/get-page-images.html:
+# a generated card with the post title, or socialCardTitle on other pages.
+# defaultSocialImage stays unset so Blowfish doesn't emit a second og:image.
+socialCardTitle = "Insights and notes on distributed systems"
 
 smartTOC = true
 

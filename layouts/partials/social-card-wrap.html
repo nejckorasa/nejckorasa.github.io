@@ -1,0 +1,29 @@
+{{- /*
+  Greedy word wrap used by social-card.html, breaking after a colon. Takes a dict with
+  words (strings), widths (font units per word), space (font units) and
+  limit (font units per line). Returns the lines as strings.
+*/ -}}
+{{- $lines := slice -}}
+{{- $line := "" -}}
+{{- $lineWidth := 0 -}}
+{{- range $i, $word := .words -}}
+  {{- $w := index $.widths $i -}}
+  {{- if and $line (gt (add $lineWidth $.space $w) $.limit) -}}
+    {{- $lines = $lines | append $line -}}
+    {{- $line = "" -}}
+  {{- end -}}
+  {{- if $line -}}
+    {{- $line = printf "%s %s" $line $word -}}
+    {{- $lineWidth = add $lineWidth $.space $w -}}
+  {{- else -}}
+    {{- $line = $word -}}
+    {{- $lineWidth = $w -}}
+  {{- end -}}
+  {{- /* A colon ends the line: "Temporal in Production:" / "Sharp Edges ..." */ -}}
+  {{- if and (strings.HasSuffix $word ":") (lt (add $i 1) (len $.words)) -}}
+    {{- $lines = $lines | append $line -}}
+    {{- $line = "" -}}
+  {{- end -}}
+{{- end -}}
+{{- with $line }}{{ $lines = $lines | append . }}{{ end -}}
+{{- return $lines -}}
